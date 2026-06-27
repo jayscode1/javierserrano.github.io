@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Javier Serrano | Cisco Home Lab Portfolio</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface2: #1c2128;
+      --border: #30363d;
+      --accent: #00d4aa;
+      --accent2: #4fc3f7;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --tag-bg: #1c3a30;
+      --tag-text: #00d4aa;
+    }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    .nav-logo span {
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.83rem;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 4rem 2rem 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--tag-bg);
+      color: var(--accent);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.3
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4.5vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 .highlight {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.6rem;
+      color: var(--accent);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* GEAR RACK */
+    .gear-rack {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .gear-item {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.2s;
+    }
+
+    .gear-item:hover {
+      border-color: var(--accent);
+    }
+
+    .gear-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .gear-model {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .gear-desc {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* LAB CARDS */
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .lab-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .lab-img {
+      width: 100%;
+      height: 160px;
+      background: var(--surface2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* To add a photo: replace the emoji and label with:
+     <img src="your-photo.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Lab photo"> */
+    .lab-img-icon {
+      font-size: 2.4rem;
+    }
+
+    .lab-img-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .lab-img-label img {
+      width: 280px;
+      /* adjust this */
+      height: auto;
+      /* keeps proportions */
+    }
+
+    .photo-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+
+      background: var(--accent);
+      color: #000;
+
+      font-size: 0.58rem;
+      font-family: 'Space Mono', monospace;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+
+    /* this is REQUIRED */
+
+
+    }
+
+    .lab-body {
+      padding: 1rem;
+    }
+
+    .lab-title {
+      font-weight: 600;
+      font-size: 0.93rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .lab-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      line-height: 1.55;
+    }
+
+    .lab-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .tag.blue {
+      background: #1a2d3d;
+      color: var(--accent2);
+    }
+
+    .tag.orange {
+      background: #3a2810;
+      color: #f0a050;
+    }
+
+    .tag.red {
+      background: #3a1010;
+      color: #f07070;
+    }
+
+    .add-card {
+      background: transparent;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 200px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .add-card:hover {
+      border-color: var(--accent);
+    }
+
+    .add-card-icon {
+      font-size: 1.4rem;
+      color: var(--muted);
+    }
+
+    .add-card-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ABOUT */
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #0d3d2e;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .about-name {
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 3px;
+    }
+
+    .about-role {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .about-bio {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 0.8rem;
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 1.2rem;
+      color: var(--text);
+      font-family: 'Sora', sans-serif;
+      font-size: 0.83rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+      margin-top: 2rem;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .modal h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      line-height: 1.6;
+    }
+
+    .modal code {
+      display: block;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      line-height: 1.8;
+    }
+
+    .modal-close {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 1.2rem;
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+
+    /* ── VIEW PDF BUTTON on each lab card ── */
+    .view-pdf-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      margin-top: 0.85rem;
+      padding: 9px 0;
+      background: linear-gradient(135deg, rgba(0, 212, 170, 0.12), rgba(0, 212, 170, 0.05));
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .view-pdf-btn:hover {
+      background: var(--accent);
+      color: #000;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(0, 212, 170, 0.3);
+    }
+
+    .view-pdf-btn.coming-soon {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    .view-pdf-btn.coming-soon:hover {
+      background: transparent;
+      color: var(--muted);
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ── PDF FULL-SCREEN VIEWER MODAL ── */
+    .pdf-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 9999;
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .pdf-overlay.active {
+      display: flex;
+    }
+
+    .pdf-box {
+      background: var(--surface);
+      border: 1px solid rgba(0, 212, 170, 0.25);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 980px;
+      height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 212, 170, 0.1);
+      transform: translateY(20px);
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .pdf-overlay.active .pdf-box {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .pdf-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.25rem;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      gap: 1rem;
+    }
+
+    .pdf-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .pdf-topbar-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .pdf-topbar-info {
+      min-width: 0;
+    }
+
+    .pdf-topbar-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pdf-topbar-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .pdf-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pdf-btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      background: rgba(0, 212, 170, 0.12);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .pdf-btn-download:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .pdf-btn-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .pdf-btn-close:hover {
+      border-color: #f07070;
+      color: #f07070;
+      background: rgba(240, 112, 112, 0.1);
+    }
+
+    .pdf-iframe-wrap {
+      flex: 1;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .pdf-iframe-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-logo">javier<span>.</span>serrano</div>
+    <div class="nav-links">
+      <a onclick="scrollTo('gear')">Gear</a>
+      <a onclick="scrollTo('labs')">Labs</a>
+      <a onclick="scrollTo('about')">About</a>
+      <a onclick="scrollTo('contact')">Contact</a>
+      <!-- <a onclick="showModal()" style="color:var(--accent)">📤 Publish Free</a> -->
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-badge">
+      <div class="dot"></div> Open to IT &amp; Networking roles · Jacksonville, FL
+    </div>
+    <h1>Hello, I'm <span class="highlight">Javier</span> —<br>Network Technician.</h1>
+    <p>Self-taught and hands-on — I work with real Cisco ISR routers, Catalyst switches, a 3504 WLC, and an ASA 5545-X
+      firewall. Every lab documented, every config tested on physical gear.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">10</span>
+        <span class="stat-label">Cisco devices</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Device categories</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Physical hardware</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GEAR SECTION -->
+  <section id="gear">
+    <div class="section-header">
+      <h2>technology</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div style="margin-bottom:1rem;">
+      <p style="font-size:0.78rem; color:var(--muted); font-family:'Space Mono',monospace; margin-bottom:0.6rem;">//
+        ROUTERS — Cisco ISR Series</p>
+      <div class="gear-rack">
+        <div class="gear-item">
+          <div class="gear-icon">🖧</div>
+          <div class="gear-info">
+            <div class="gear-model">Cisco C1111</div>
+            <div class="gear-desc">ISR 1100 · IOS-XE</div>
+          </div>
+        </div>
+        <div class="gear-item">
+          <div class="gear-icon">🖧</div>
+          <div class="gear-info">
+            <div class="gear-model">Cisco 3925</div>
+            <div class="gear-desc">ISR G2 · High throughput</div>
+          </div>
+        </div>
+        <div class="gear-item">
+          <div class="gear-icon">🖧</div>
+          <div class="gear-info">
+            <div class="gear-model">Cisco 2901</div>
+            <div class="gear-desc">ISR G2 · Dual WAN</div>
+          </div>
+        </div>
+        <div class="gear-item">
+          <div class="gear-icon">🖧</div>
+          <div class="gear-info">
+            <div class="gear-model">Cisco 1941</div>
+            <div class="gear-desc">ISR G2 · Modular</div>
+          </div>
+        </div>
+        <div class="gear-item">
+          <div class="gear-icon">🖧</div>
+          <div class="gear-info">
+            <div class="gear-model">Cisco 1921</div>
+            <div class="gear-desc">ISR G2 · Entry ISR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1rem;">
+      <p style="font-size:0.78rem; color:var(--muted); font-family:'Space Mono',monospace; margin-bottom:0.6rem;">//
+        SWITCHES — Cisco Catalyst Series</p>
+      <div class="gear-rack">
+        <div class="gear-item">
+          <div class="gear-icon">🔀</div>
+          <div class="gear-info">
+            <div class="gear-model">Cisco 3650</div>
+            <div class="gear-desc">Catalyst · L3 · PoE</div>
+          </div>
+        </div>
+        <div class="gear-item">
+          <div class="gear-icon">🔀</div>
+          <div class="gear-info">
+            <div class="gear-model">Cisco 3750-X</div>
+            <div class="gear-desc">Catalyst · StackWise</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1rem;">
+      <p style="font-size:0.78rem; color:var(--muted); font-family:'Space Mono',monospace; margin-bottom:0.6rem;">//
+        WIRELESS — Cisco WLC</p>
+      <div class="gear-rack">
+        <div class="gear-item">
+          <div class="gear-icon">📡</div>
+          <div class="gear-info">
+            <div class="gear-model">Cisco 3504 WLC</div>
+            <div class="gear-desc">Wireless LAN Controller</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p style="font-size:0.78rem; color:var(--muted); font-family:'Space Mono',monospace; margin-bottom:0.6rem;">//
+        SECURITY — Cisco ASA</p>
+      <div class="gear-rack">
+        <div class="gear-item">
+          <div class="gear-icon">🔒</div>
+          <div class="gear-info">
+            <div class="gear-model">Cisco ASA 5545-X</div>
+            <div class="gear-desc">Next-gen firewall · VPN</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LABS SECTION -->
+  <section id="labs" style="padding-top:0">
+    <div class="section-header">
+      <h2>Lab Projects</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="labs-grid">
+
+      <!-- LAB CARD 1 -->
+      <div class="lab-card">
+        <div class="lab-img">
+          <div class="lab-img-icon">🖧</div>
+          <span class="lab-img-label"><img src="img/tech.png"></span>
+          <div class="photo-badge">Cisco</div>
+        </div>
+        <div class="lab-body">
+          <div class="lab-title">Multi-Site Network Lab WAN Lab</div>
+          <div class="lab-desc"> the complete device-by-device configuration for a two-site
+                                 network Follow configuration .</div>
+          <div class="lab-tags">
+            <span class="tag">OSPF</span>
+            <span class="tag">Wireless CAPWAP</span>
+            <span class="tag">WAN</span>
+            <span class="tag blue">Completed</span>
+          </div>
+         <button class="view-pdf-btn"
+            onclick="openPDF('projec/project.pdf','NY &amp; Boston Enterprise Network Lab')">📄 View Project
+            PDF</button>
+        </div>
+      </div>
+
+      <!-- LAB CARD 2 -->
+      <div class="lab-card">
+        <div class="lab-img">
+          <div class="lab-img-icon">🔀</div>
+          <span class="lab-img-label"><img src="img/tech2.jpeg" style="width:100%;height:100%;object-fit:cover;"></span>
+          <div class="photo-badge">Cisco</div>
+        </div>
+        <div class="lab-body">
+          <div class="lab-title">Catalyst Switch VLAN Lab</div>
+          <div class="lab-desc">Configured VLANs, trunking (802.1Q), and inter-VLAN routing on the Catalyst 3650 and
+            3750-X. Set up STP and tested failover between stacked switches.</div>
+          <div class="lab-tags">
+            <span class="tag">VLANs</span>
+            <span class="tag">802.1Q</span>
+            <span class="tag">STP</span>
+            <span class="tag">3650 / 3750-X</span>
+            <span class="tag blue">Completed</span>
+          </div>
+          <button class="view-pdf-btn coming-soon" disabled>📄 Project PDF — Coming Soon</button>
+        </div>
+      </div>
+
+      <!-- LAB CARD 3 -->
+      <div class="lab-card">
+        <div class="lab-img">
+          <div class="lab-img-icon">📡</div>
+          <span class="lab-img-label">REPLACE WITH PHOTO</span>
+          <div class="photo-badge">+ add photo</div>
+        </div>
+        <div class="lab-body">
+          <div class="lab-title">Wireless Controller Setup</div>
+          <div class="lab-desc">Deployed and configured the Cisco 3504 Wireless LAN Controller — created WLANs, set
+            security policies, and managed AP associations through the WLC dashboard.</div>
+          <div class="lab-tags">
+            <span class="tag">WLC 3504</span>
+            <span class="tag">WLAN</span>
+            <span class="tag">AP Mgmt</span>
+            <span class="tag orange">In Progress</span>
+          </div>
+          <button class="view-pdf-btn coming-soon" disabled>📄 Project PDF — Coming Soon</button>
+        </div>
+      </div>
+
+      <!-- LAB CARD 4 -->
+      <div class="lab-card">
+        <div class="lab-img">
+          <div class="lab-img-icon">🔒</div>
+          <span class="lab-img-label">REPLACE WITH PHOTO</span>
+          <div class="photo-badge">+ add photo</div>
+        </div>
+        <div class="lab-body">
+          <div class="lab-title">ASA 5545-X Firewall Lab</div>
+          <div class="lab-desc">Configured the Cisco ASA 5545-X — set up security zones, access control lists (ACLs),
+            NAT rules, and a site-to-site VPN tunnel between lab segments.</div>
+          <div class="lab-tags">
+            <span class="tag">ASA</span>
+            <span class="tag">ACLs</span>
+            <span class="tag">NAT</span>
+            <span class="tag">VPN</span>
+            <span class="tag orange">In Progress</span>
+          </div>
+          <button class="view-pdf-btn coming-soon" disabled>📄 Project PDF — Coming Soon</button>
+        </div>
+      </div>
+
+      <!-- LAB CARD 5 — PDF LINKED -->
+      <div class="lab-card">
+        <div class="lab-img">
+          <div class="lab-img-icon">🌐</div>
+          <span class="lab-img-label">REPLACE WITH PHOTO</span>
+          <div class="photo-badge">+ add photo</div>
+        </div>
+        <div class="lab-body">
+          <div class="lab-title">Full Network Topology Lab</div>
+          <div class="lab-desc">Two-site enterprise network — NY &amp; Boston — ISR routers, Catalyst switches, WLC
+            3504, OSPF multi-area routing, VLANs, DHCP, and wireless. Full config documented.</div>
+          <div class="lab-tags">
+            <span class="tag">Full Topology</span>
+            <span class="tag">OSPF Multi-Area</span>
+            <span class="tag">NY &amp; Boston</span>
+            <span class="tag blue">Completed</span>
+          </div>
+          <button class="view-pdf-btn"
+            onclick="openPDF('Project_FullConfig.pdf','NY &amp; Boston Enterprise Network Lab')">📄 View Project
+            PDF</button>
+        </div>
+      </div>
+
+
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" style="padding-top:0">
+    <div class="section-header">
+      <h2>About Javier</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-box">
+      <!-- To add your photo: replace the avatar div with:
+         <img src="your-headshot.jpg" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);" alt="Javier Serrano"> -->
+      <div class="avatar">JS</div>
+      <div>
+        <div class="about-name">Javier Serrano</div>
+        <div class="about-role">Self-Taught Network Engineer · Entry Level · Jacksonville, FL</div>
+        <div class="about-bio">
+          home lab: 5 ISR routers, 2 Catalyst switches, a 3504 Wireless LAN Controller, and an ASA 5545-X
+          firewall — the same gear used in corporate environments. No work experience yet, but I understand the
+          technology, I've configured it myself, and every lab in this portfolio proves it.
+        </div>
+        <div class="skills-row">
+          <span class="tag">Cisco IOS / IOS-XE</span>
+          <span class="tag">OSPF</span>
+          <span class="tag">VLANs &amp; Trunking</span>
+          <span class="tag">STP</span>
+          <span class="tag">ACLs</span>
+          <span class="tag">NAT / PAT</span>
+          <span class="tag">VPN</span>
+          <span class="tag">ASA Firewall</span>
+          <span class="tag">WLC / Wireless</span>
+          <span class="tag">TCP/IP</span>
+          <span class="tag">Subnetting</span>
+          <span class="tag">Troubleshooting</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <!-- UPDATE: replace the href values with your real email and LinkedIn URL -->
+  <section id="contact" style="padding-top:0">
+    <div class="section-header">
+      <h2>Get In Touch</h2>
+      <div class="section-line"></div>
+    </div>
+    <!-- <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">I'm actively looking for entry-level IT or
+      networking roles. Feel free to reach out!</p> -->
+    <div class="contact-row">
+      <a class="contact-btn" href="mailto:your@email.com">✉ Email Javier</a>
+      <a class="contact-btn" href="https://linkedin.com/in/YOUR-PROFILE" target="_blank">🔗 LinkedIn</a>
+      <!-- <a class="contact-btn" href="resume.pdf">📄 RESUME</a> -->
+        <button class="view-pdf-btn"
+            onclick="openPDF('Resume/javier.pdf','NY &amp; Boston Enterprise Network Lab')">📄 RESUME</button>
+    </div>
+  </section>
+
+  <footer>
+    javier serrano · cisco home lab portfolio · jacksonville fl · 2025
+  </footer>
+
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <h3>🚀 Publish your site for free</h3>
+      <p><strong>Option 1 — Netlify (easiest, 30 seconds):</strong></p>
+      <code>1. Go to netlify.com → sign up free
+2. Drag &amp; drop this HTML file onto the page
+3. Your site is live instantly!</code>
+      <p><strong>Option 2 — GitHub Pages:</strong></p>
+      <code>1. Create a free account at github.com
+2. New repo → name it: javierserrano.github.io
+3. Upload this file as index.html
+4. Live at: javierserrano.github.io</code>
+      <button class="modal-close" onclick="hideModal()">Got it, thanks!</button>
+    </div>
+  </div>
+
+  <!-- PDF VIEWER MODAL -->
+  <div class="pdf-overlay" id="pdfOverlay">
+    <div class="pdf-box" id="pdfBox">
+      <div class="pdf-topbar">
+        <div class="pdf-topbar-left">
+          <div class="pdf-topbar-icon">📄</div>
+          <div class="pdf-topbar-info">
+            <div class="pdf-topbar-title" id="pdfTitle">Project Documentation</div>
+            <div class="pdf-topbar-sub">Javier Serrano · Cisco Home Lab Portfolio</div>
+          </div>
+        </div>
+        <div class="pdf-topbar-right">
+          <a class="pdf-btn-download" id="pdfDownload" href="#" download>⬇ Download PDF</a>
+          <button class="pdf-btn-close" onclick="closePDF()" title="Close">✕</button>
+        </div>
+      </div>
+      <div class="pdf-iframe-wrap">
+        <iframe id="pdfFrame" src="" title="Project PDF"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function scrollTo(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+    function showModal() { document.getElementById('modal').classList.add('open'); }
+    function hideModal() { document.getElementById('modal').classList.remove('open'); }
+    document.getElementById('modal').addEventListener('click', function (e) { if (e.target === this) hideModal(); });
+
+    function openPDF(file, title) {
+      document.getElementById('pdfFrame').src = file;
+      document.getElementById('pdfTitle').textContent = title;
+      document.getElementById('pdfDownload').href = file;
+      document.getElementById('pdfOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePDF() {
+      document.getElementById('pdfOverlay').classList.remove('active');
+      setTimeout(function () { document.getElementById('pdfFrame').src = ''; }, 300);
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('pdfOverlay').addEventListener('click', function (e) {
+      if (e.target === this) closePDF();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closePDF();
+    });
+  </script>
+</body>
+
+</html>
